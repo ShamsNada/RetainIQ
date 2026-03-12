@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 RetainIQ - Predict. Retain. Recommend.</title>
+    <link rel="stylesheet" href="/frontend/style.css">
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>🎯 RetainIQ (Identify &amp; Qualify)</h1>
+                <p class="tagline">Predict. Retain. Recommend.</p>
+                <p class="subtitle">Customer Retention &amp; Product Recommendation System</p>
+            </div>
+            <div class="header-nav">
+                <a href="/analytics.html" class="analytics-link">📊 View Analytics Dashboard</a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Form -->
+            <section class="form-section">
+                <h2>Customer Information</h2>
+                <form id="customerForm">
+                    <!-- Personal Information -->
+                    <div class="form-group">
+                        <h3>📋 Personal Details</h3>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="customer_id">Customer ID</label>
+                                <input type="text" id="customer_id" name="customer_id" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="age">Age</label>
+                                <input type="number" id="age" name="age" min="18" max="100" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Financial Information -->
+                    <div class="form-group">
+                        <h3>💰 Financial Details</h3>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="income">Annual Income ($)</label>
+                                <input type="number" id="income" name="income" min="0" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="credit_score">Credit Score</label>
+                                <input type="number" id="credit_score" name="credit_score" min="300" max="850" required>
+                            </div>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="balance">Account Balance ($)</label>
+                                <input type="number" id="balance" name="balance" min="0" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="estimated_salary">Estimated Salary ($)</label>
+                                <input type="number" id="estimated_salary" name="estimated_salary" min="0" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Banking Information -->
+                    <div class="form-group">
+                        <h3>🏦 Banking Details</h3>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="tenure">Tenure (years)</label>
+                                <input type="number" id="tenure" name="tenure" min="0" max="50" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="num_products">Number of Products</label>
+                                <input type="number" id="num_products" name="num_products" min="0" max="10" required>
+                            </div>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="has_credit_card">Has Credit Card</label>
+                                <select id="has_credit_card" name="has_credit_card" required>
+                                    <option value="1">Yes</option>
+                                    <option value="0">No</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="is_active_member">Active Member</label>
+                                <select id="is_active_member" name="is_active_member" required>
+                                    <option value="1">Yes</option>
+                                    <option value="0">No</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Information -->
+                    <div class="form-group">
+                        <h3>📊 Additional Information</h3>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="employment_status">Employment Status</label>
+                                <select id="employment_status" name="employment_status" required>
+                                    <option value="1">Employed</option>
+                                    <option value="0">Unemployed</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="num_dependents">Number of Dependents</label>
+                                <input type="number" id="num_dependents" name="num_dependents" min="0" max="10" required>
+                            </div>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="num_bank_accounts">Bank Accounts</label>
+                                <input type="number" id="num_bank_accounts" name="num_bank_accounts" min="0" max="10" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="num_credit_cards">Credit Cards Owned</label>
+                                <input type="number" id="num_credit_cards" name="num_credit_cards" min="0" max="10" required>
+                            </div>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="debt_to_income">Debt to Income Ratio</label>
+                                <input type="number" id="debt_to_income" name="debt_to_income" step="0.01" min="0" max="1" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="assets_value">Assets Value ($)</label>
+                                <input type="number" id="assets_value" name="assets_value" min="0" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Loan Information (Optional) -->
+                    <div class="form-group">
+                        <h3>💵 Loan Information (Optional)</h3>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="loan_amount">Desired Loan Amount ($)</label>
+                                <input type="number" id="loan_amount" name="loan_amount" min="0" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="loan_term">Loan Term (months)</label>
+                                <input type="number" id="loan_term" name="loan_term" min="0" max="360" value="12">
+                            </div>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="cibil_score">CIBIL Score</label>
+                                <input type="number" id="cibil_score" name="cibil_score" min="300" max="900" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="submitBtn">
+                            Get Recommendation
+                        </button>
+                        <button type="button" class="btn-secondary" id="resetBtn">
+                            Reset Form
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>Assessment Results</h2>
+                
+                <!-- Loading Spinner -->
+                <div class="loading" id="loadingSpinner">
+                    <div class="spinner"></div>
+                    <p>Analyzing customer data...</p>
+                </div>
+
+                <!-- Results Content -->
+                <div id="resultsContent" style="display: none;">
+                    <!-- Visualizations Section -->
+                    <div class="visualizations-section">
+                        <h3>📊 Visual Analytics</h3>
+                        <div class="charts-grid">
+                            <div class="chart-container">
+                                <h4>Churn Risk Gauge</h4>
+                                <canvas id="churnGaugeChart"></canvas>
+                            </div>
+                            <div class="chart-container">
+                                <h4>Approval Comparison</h4>
+                                <canvas id="approvalComparisonChart"></canvas>
+                            </div>
+                            <div class="chart-container full-width">
+                                <h4>Risk Distribution Analysis</h4>
+                                <canvas id="riskDistributionChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Grid -->
+                    <div class="results-grid">
+                        <!-- Churn Risk Card -->
+                        <div class="result-card" id="churnCard">
+                            <div class="card-header">
+                                <h3>🎯 Churn Risk Assessment</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="status-section">
+                                    <div class="risk-indicator" id="churnRisk"></div>
+                                    <div class="metric-display">
+                                        <div class="metric-label">Risk Score</div>
+                                        <div class="metric-value" id="churnProbability">0%</div>
+                                    </div>
+                                </div>
+                                <div class="probability-bar">
+                                    <div class="progress-bar" id="churnProgress"></div>
+                                </div>
+                                <p class="probability-text" id="churnProbabilityText"></p>
+                            </div>
+                        </div>
+
+                        <!-- Credit Card Assessment Card -->
+                        <div class="result-card" id="creditCardCard">
+                            <div class="card-header">
+                                <h3>💳 Credit Card Assessment</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="status-section">
+                                    <div class="approval-status" id="creditCardStatus"></div>
+                                    <div class="metric-display">
+                                        <div class="metric-label">Confidence</div>
+                                        <div class="metric-value" id="creditCardProbability">0%</div>
+                                    </div>
+                                </div>
+                                <div class="probability-bar">
+                                    <div class="progress-bar" id="creditCardProgress"></div>
+                                </div>
+                                <p class="probability-text" id="creditCardProbabilityText"></p>
+                                <div class="details" id="creditCardDetails"></div>
+                            </div>
+                        </div>
+
+                        <!-- Loan Assessment Card -->
+                        <div class="result-card" id="loanCard">
+                            <div class="card-header">
+                                <h3>💵 Loan Assessment</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="status-section">
+                                    <div class="approval-status" id="loanStatus"></div>
+                                    <div class="metric-display">
+                                        <div class="metric-label">Confidence</div>
+                                        <div class="metric-value" id="loanProbability">0%</div>
+                                    </div>
+                                </div>
+                                <div class="probability-bar">
+                                    <div class="progress-bar" id="loanProgress"></div>
+                                </div>
+                                <p class="probability-text" id="loanProbabilityText"></p>
+                                <div class="details" id="loanDetails"></div>
+                            </div>
+                        </div>
+
+                        <!-- Final Recommendation Card -->
+                        <div class="result-card recommendation-card">
+                            <div class="card-header">
+                                <h3>📋 Final Recommendation</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="recommendation-content" id="recommendationContent"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 RetainIQ(Identify &amp; Qualify).</p>
+            <p>Project by Shams Nada</p>
+        </footer>
+    </div>
+
+    <script src="/frontend/app.js"></script>
+</body>
+</html>

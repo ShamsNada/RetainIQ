@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 RetainIQ - Analytics Dashboard</title>
+    <link rel="stylesheet" href="/frontend/analytics.css">
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>🎯 RetainIQ Analytics Dashboard</h1>
+                <p class="subtitle">Real-Time Predictions & 5-Year Trend Analysis</p>
+            </div>
+            <nav class="dashboard-nav">
+                <a href="/frontend/index.html" class="nav-link">← Back to Assessment</a>
+                <button id="generateDataBtn" class="btn-generate">Generate Sample Data</button>
+                <button id="startLiveBtn" class="btn-live">Start Live Predictions</button>
+                <button id="stopLiveBtn" class="btn-stop" style="display:none;">Stop Live</button>
+            </nav>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard-main">
+            <!-- KPI Cards -->
+            <section class="kpi-section">
+                <div class="kpi-card">
+                    <div class="kpi-icon">📊</div>
+                    <div class="kpi-content">
+                        <h3>Total Predictions</h3>
+                        <p class="kpi-value" id="totalPredictions">0</p>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">⚠️</div>
+                    <div class="kpi-content">
+                        <h3>High Churn Risk</h3>
+                        <p class="kpi-value" id="highChurnCount">0</p>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">✅</div>
+                    <div class="kpi-content">
+                        <h3>Approvals (CC)</h3>
+                        <p class="kpi-value" id="ccApprovals">0</p>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">💰</div>
+                    <div class="kpi-content">
+                        <h3>Loan Approvals</h3>
+                        <p class="kpi-value" id="loanApprovals">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Prediction Stream -->
+            <section class="live-section">
+                <h2>🔴 Live Prediction Stream</h2>
+                <div class="live-status" id="liveStatus">
+                    <span class="status-indicator stopped"></span>
+                    <span>Stream Stopped</span>
+                </div>
+                <div class="live-feed" id="liveFeed">
+                    <p class="feed-placeholder">Click "Start Live Predictions" to begin streaming...</p>
+                </div>
+            </section>
+
+            <!-- Main Charts Grid -->
+            <section class="charts-section">
+                <!-- Historical Churn Rate -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>📈 Historical Churn Rate (Last 12 Months)</h3>
+                        <span class="chart-info">Average: <span id="avgChurn">0%</span></span>
+                    </div>
+                    <canvas id="historicalChurnChart"></canvas>
+                </div>
+
+                <!-- 5-Year Churn Prediction -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>🔮 5-Year Churn Rate Prediction</h3>
+                        <span class="chart-info">Trend: <span id="churnTrend">--</span></span>
+                    </div>
+                    <canvas id="futureChurnChart"></canvas>
+                </div>
+
+                <!-- Real-Time Churn Distribution -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>🎯 Real-Time Churn Risk Distribution</h3>
+                        <span class="chart-info">Updated: <span id="lastUpdate">Never</span></span>
+                    </div>
+                    <canvas id="churnDistributionChart"></canvas>
+                </div>
+
+                <!-- Approval Trends -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>💳 Credit Card & Loan Approval Trends</h3>
+                        <span class="chart-info">Success Rate: <span id="successRate">0%</span></span>
+                    </div>
+                    <canvas id="approvalTrendsChart"></canvas>
+                </div>
+
+                <!-- Monthly Predictions Volume -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>📊 Monthly Prediction Volume</h3>
+                        <span class="chart-info">This Month: <span id="thisMonth">0</span></span>
+                    </div>
+                    <canvas id="volumeChart"></canvas>
+                </div>
+
+                <!-- Risk Score Heatmap -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>🌡️ Risk Score Distribution</h3>
+                        <span class="chart-info">Median Risk: <span id="medianRisk">0%</span></span>
+                    </div>
+                    <canvas id="riskHeatmapChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Prediction Table -->
+            <section class="table-section">
+                <div class="table-header">
+                    <h2>📋 Recent Predictions</h2>
+                    <button id="exportBtn" class="btn-export">Export CSV</button>
+                </div>
+                <div class="table-container">
+                    <table id="predictionsTable">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Customer ID</th>
+                                <th>Churn Risk</th>
+                                <th>CC Approval</th>
+                                <th>Loan Approval</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="predictionsTableBody">
+                            <tr>
+                                <td colspan="6" class="no-data">No predictions yet. Start live streaming or generate sample data.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>&copy; 2024 RetainIQ Analytics. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/frontend/analytics.js"></script>
+</body>
+</html>
